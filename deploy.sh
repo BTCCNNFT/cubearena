@@ -8,10 +8,11 @@ OUT=$(mktemp -d); cp -r p r "$OUT/"
 P="gno.land/p/$ADDR/cube"; R="gno.land/r/$ADDR/cubearena"
 grep -rl "gno.land/p/cubearena/cube" "$OUT" | xargs sed -i "s#gno.land/p/cubearena/cube#$P#g"
 grep -rl "gno.land/r/cubearena/arena" "$OUT" | xargs sed -i "s#gno.land/r/cubearena/arena#$R#g"
+sed -i 's/^package arena$/package cubearena/' "$OUT/r/arena/"*.gno
 echo "Deploying $P"
 gnokey maketx addpkg -pkgpath "$P" -pkgdir "$OUT/p/cube" -gas-fee 60000ugnot -gas-wanted 60000000 \
-  -broadcast -chainid "$CHAIN" -remote "$REMOTE" "$KEY"
+  -broadcast -chainid "$CHAIN" -remote "$REMOTE" ${GNOKEY_FLAGS:-} "$KEY"
 echo "Deploying $R"
 gnokey maketx addpkg -pkgpath "$R" -pkgdir "$OUT/r/arena" -gas-fee 80000ugnot -gas-wanted 80000000 \
-  -broadcast -chainid "$CHAIN" -remote "$REMOTE" "$KEY"
+  -broadcast -chainid "$CHAIN" -remote "$REMOTE" ${GNOKEY_FLAGS:-} "$KEY"
 echo "Live: https://onyx.testnets.gno.land/r/$ADDR/cubearena"

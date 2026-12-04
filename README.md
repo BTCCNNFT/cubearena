@@ -4,6 +4,8 @@
 
 Built by **souzool** for the Gnome Tavern Hackathon (Gno.land × DoraHacks), Onyx testnet (`onyx-1`). Testnet only.
 
+**Live on Onyx testnet:** https://onyx.testnets.gno.land/r/g1j5afdfxcnz4d6qhfp2rkm7cnulrf60a4z8whxr/cubearena — Genesis Round (round 1) is open with a 1 GNOT pot.
+
 ## Why it's interesting
 
 - **A real cube engine in Gno.** `p/cube` is a reusable pure package: 54-facelet state in Kociemba order (URFDLB), Singmaster parsing, half-turn-metric counting, deterministic scrambles, and an SVG renderer. Permutation tables are generated from a 3D sticker model (`tools/gen_tables.py`) and cross-checked: `R` matches the Kociemba reference string, `(R U R' U')×6` is identity, `R U` has order 105.
